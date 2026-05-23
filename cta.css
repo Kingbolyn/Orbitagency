@@ -1,0 +1,53 @@
+/* ─────────────────────────────────────────────
+   cta.css  —  Orbit Creative Agency
+───────────────────────────────────────────── */
+
+.bottom-cta {
+  padding: var(--space-2xl) var(--page-pad);
+  text-align: center;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Radial glow behind heading */
+.cta-glow {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(91, 94, 244, 0.12) 0%,
+    rgba(139, 92, 246, 0.05) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cta-title {
+  position: relative;
+  z-index: 1;
+  font-size: var(--size-section);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.0;
+  margin-bottom: 40px;
+}
+
+.cta-title__grad {
+  background: linear-gradient(135deg, #a78bfa 0%, #5b5ef4 60%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cta-btns {
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}

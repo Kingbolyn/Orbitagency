@@ -1,0 +1,106 @@
+/* ─────────────────────────────────────────────
+   services.css  —  Orbit Creative Agency
+───────────────────────────────────────────── */
+
+.services {
+  padding: var(--space-xl) var(--page-pad) var(--space-2xl);
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* ── Grid ───────────────────────────────────── */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border-subtle);
+  margin-top: 56px;
+}
+
+/* ── Service tile ───────────────────────────── */
+.service {
+  background: var(--color-black);
+  padding: 44px 36px;
+  transition: background var(--dur-base) ease,
+              transform var(--dur-base) var(--ease-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.service::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-indigo);
+  transition: width var(--dur-slow) var(--ease-smooth);
+}
+
+.service:hover {
+  background: rgba(91, 94, 244, 0.05);
+}
+
+.service:hover::before {
+  width: 100%;
+}
+
+/* Icon */
+.service-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-sm);
+  background: var(--color-indigo-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  color: var(--color-indigo);
+  transition: background var(--dur-base) ease,
+              transform var(--dur-base) var(--ease-spring);
+}
+
+.service-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.service:hover .service-icon {
+  background: rgba(91, 94, 244, 0.22);
+  transform: scale(1.08);
+}
+
+/* Title */
+.service h3 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  color: var(--color-white);
+  transition: color var(--dur-fast) ease;
+}
+
+/* Description */
+.service p {
+  font-size: 14px;
+  color: var(--color-white-dim);
+  font-weight: 300;
+  line-height: 1.75;
+}
+
+/* ── Responsive ─────────────────────────────── */
+@media (max-width: 960px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service {
+    padding: 32px 24px;
+  }
+}

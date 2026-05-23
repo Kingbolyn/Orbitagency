@@ -1,0 +1,178 @@
+/* ─────────────────────────────────────────────
+   nav.css  —  Orbit Creative Agency
+───────────────────────────────────────────── */
+
+#main-nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+  background: rgba(5, 5, 7, 0.85);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background var(--dur-base) ease,
+              border-color var(--dur-base) ease;
+}
+
+#main-nav.scrolled {
+  background: rgba(5, 5, 7, 0.95);
+  border-bottom-color: var(--border-mid);
+}
+
+.nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 18px var(--page-pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+/* ── Desktop links ─────────────────────────── */
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--color-white-dim);
+  font-size: 14px;
+  font-weight: 400;
+  transition: color var(--dur-fast) ease;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-indigo);
+  transition: width var(--dur-base) var(--ease-smooth);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--color-white);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+.btn-nav-cta,
+a.btn-nav-cta {
+  background: var(--color-indigo);
+  color: var(--color-white);
+  border: none;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--dur-fast) ease,
+              transform var(--dur-fast) var(--ease-spring),
+              box-shadow var(--dur-fast) ease;
+  white-space: nowrap;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-nav-cta:hover,
+a.btn-nav-cta:hover {
+  background: var(--color-indigo-hover);
+  transform: scale(1.03);
+  box-shadow: var(--shadow-btn);
+}
+
+/* ── Hamburger ─────────────────────────────── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--color-white);
+  border-radius: 2px;
+  transition: transform var(--dur-base) var(--ease-smooth),
+              opacity var(--dur-fast) ease;
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* ── Mobile menu ───────────────────────────── */
+.mobile-menu {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s var(--ease-smooth),
+              padding var(--dur-base) ease;
+  border-top: 1px solid transparent;
+}
+
+.mobile-menu.open {
+  max-height: 400px;
+  padding: var(--space-md) var(--page-pad) var(--space-lg);
+  border-top-color: var(--border-subtle);
+}
+
+.mobile-menu ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobile-link {
+  display: block;
+  padding: 12px 0;
+  font-size: 22px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-white-dim);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: color var(--dur-fast) ease,
+              padding-left var(--dur-base) var(--ease-smooth);
+}
+
+.mobile-link:hover {
+  color: var(--color-white);
+  padding-left: 8px;
+}
+
+/* ── Responsive ─────────────────────────────── */
+@media (max-width: 768px) {
+  .nav-links,
+  .btn-nav-cta {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}

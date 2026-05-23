@@ -1,0 +1,190 @@
+/* ─────────────────────────────────────────────
+   hero.css  —  Orbit Creative Agency
+───────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  min-height: 92vh;
+  min-height: 92dvh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 80px var(--page-pad) 100px;
+}
+
+/* ── Background elements ───────────────────── */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-center {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(91, 94, 244, 0.13) 0%,
+    rgba(139, 92, 246, 0.06) 40%,
+    transparent 70%
+  );
+}
+
+.orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgba(91, 94, 244, 0.13);
+  animation: orbit-spin 60s linear infinite;
+}
+
+.orbit-r1 {
+  width: 700px;
+  height: 700px;
+  margin-top: -350px;
+  margin-left: -350px;
+}
+
+.orbit-r2 {
+  width: 480px;
+  height: 480px;
+  margin-top: -240px;
+  margin-left: -240px;
+  animation-direction: reverse;
+  animation-duration: 35s;
+  border-color: rgba(139, 92, 246, 0.10);
+}
+
+.orbit-r3 {
+  width: 280px;
+  height: 280px;
+  margin-top: -140px;
+  margin-left: -140px;
+  animation-duration: 20s;
+  border-color: rgba(91, 94, 244, 0.20);
+}
+
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Override — rings are positioned with margin instead of translate */
+.orbit-r1, .orbit-r2, .orbit-r3 {
+  top: 50%;
+  left: 50%;
+  transform-origin: center center;
+}
+
+/* ── Content ───────────────────────────────── */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+}
+
+/* Availability badge */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--size-xs);
+  color: var(--color-white-dim);
+  margin-bottom: 32px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-green);
+  flex-shrink: 0;
+  animation: badge-pulse 2s ease infinite;
+}
+
+@keyframes badge-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(1.35); }
+}
+
+/* Hero heading */
+.hero-title {
+  font-size: var(--size-hero);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.04em;
+  margin-bottom: 24px;
+}
+
+.hero-title__dim {
+  color: rgba(245, 244, 240, 0.30);
+}
+
+.hero-title__grad {
+  background: linear-gradient(135deg, #a78bfa 0%, #5b5ef4 50%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Sub copy */
+.hero-sub {
+  max-width: 460px;
+  font-size: var(--size-md);
+  color: var(--color-white-dim);
+  font-weight: 300;
+  margin-bottom: 44px;
+  line-height: 1.75;
+}
+
+/* Button row */
+.hero-btns {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* ── Responsive ─────────────────────────────── */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 80vh;
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  .orbit-r1 { width: 380px; height: 380px; margin-top: -190px; margin-left: -190px; }
+  .orbit-r2 { width: 260px; height: 260px; margin-top: -130px; margin-left: -130px; }
+  .orbit-r3 { width: 160px; height: 160px; margin-top: -80px;  margin-left: -80px;  }
+
+  .hero-sub { font-size: 15px; }
+}
+
+@media (max-width: 480px) {
+  .hero-btns { flex-direction: column; align-items: flex-start; }
+  .btn-primary, .btn-ghost { width: 100%; justify-content: center; }
+}
+
+
+/* ── Reduced motion support ───────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring {
+    animation: none;
+  }
+  .badge-dot {
+    animation: none;
+  }
+}

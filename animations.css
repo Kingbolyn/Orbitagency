@@ -1,0 +1,98 @@
+/* ─────────────────────────────────────────────
+   animations.css  —  Orbit Creative Agency
+   Keyframes + scroll-reveal utility classes
+───────────────────────────────────────────── */
+
+/* ── Scroll reveal ──────────────────────────── */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.85s var(--ease-smooth),
+              transform 0.85s var(--ease-smooth);
+}
+
+.reveal-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children — add data-stagger on parent */
+.stagger-children .reveal-up:nth-child(1) { transition-delay: 0s;     }
+.stagger-children .reveal-up:nth-child(2) { transition-delay: 0.08s;  }
+.stagger-children .reveal-up:nth-child(3) { transition-delay: 0.16s;  }
+.stagger-children .reveal-up:nth-child(4) { transition-delay: 0.24s;  }
+.stagger-children .reveal-up:nth-child(5) { transition-delay: 0.32s;  }
+.stagger-children .reveal-up:nth-child(6) { transition-delay: 0.40s;  }
+
+/* ── Floating animation ─────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px);   }
+  50%       { transform: translateY(-12px); }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* ── Fade in ────────────────────────────────── */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Slide up fast ──────────────────────────── */
+@keyframes slide-up-fast {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0);     }
+}
+
+/* ── Shimmer (for loading skeletons / buttons) ─ */
+@keyframes shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+/* ── Orbit spin (used in hero background) ────── */
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Ticker scroll ──────────────────────────── */
+@keyframes ticker-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── Pulse dot (availability badge) ────────── */
+@keyframes badge-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(1.35); }
+}
+
+/* ── Counter number pop ─────────────────────── */
+@keyframes counter-pop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.counter-popped {
+  animation: counter-pop 0.3s var(--ease-spring);
+}
+
+/* ── Reduce motion ──────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+  }
+}

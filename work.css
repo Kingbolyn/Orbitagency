@@ -1,0 +1,188 @@
+/* ─────────────────────────────────────────────
+   work.css  —  Orbit Creative Agency
+───────────────────────────────────────────── */
+
+.work {
+  padding: var(--space-2xl) var(--page-pad);
+}
+
+.work-header {
+  margin-bottom: 64px;
+}
+
+/* ── Project Grid ───────────────────────────── */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border-subtle);
+}
+
+/* ── Individual Cards ───────────────────────── */
+.project-card {
+  background: var(--color-black);
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Featured card spans full width */
+.project-card--wide {
+  grid-column: span 2;
+}
+
+/* Image wrapper — handles overflow clipping */
+.proj-img-wrap {
+  overflow: hidden;
+  line-height: 0;
+}
+
+.proj-img {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.75s var(--ease-smooth),
+              filter 0.5s ease;
+  filter: grayscale(20%) brightness(0.78);
+}
+
+.project-card--wide .proj-img {
+  aspect-ratio: 21 / 7;
+}
+
+.project-card:hover .proj-img {
+  transform: scale(1.045);
+  filter: grayscale(0%) brightness(1);
+}
+
+/* ── Colour overlay on hover ─────────────────── */
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--dur-slow) ease;
+  pointer-events: none;
+}
+
+.c-indigo::after {
+  background: linear-gradient(135deg, rgba(91, 94, 244, 0.18), transparent 60%);
+}
+.c-purple::after {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.18), transparent 60%);
+}
+.c-sky::after {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), transparent 60%);
+}
+
+.project-card:hover::after {
+  opacity: 1;
+}
+
+/* ── Project info bar ───────────────────────── */
+.proj-info {
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--border-subtle);
+  transition: background var(--dur-base) ease;
+}
+
+.project-card:hover .proj-info {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.proj-meta {
+  flex: 1;
+}
+
+.proj-num {
+  font-size: var(--size-xs);
+  color: var(--color-white-dim);
+  letter-spacing: 0.15em;
+  font-family: var(--font-display);
+  margin-bottom: 6px;
+}
+
+.proj-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-white);
+}
+
+.proj-tag {
+  font-size: var(--size-xs);
+  color: var(--color-white-dim);
+  border: 1px solid var(--border-subtle);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: border-color var(--dur-fast) ease,
+              color var(--dur-fast) ease;
+}
+
+.project-card:hover .proj-tag {
+  border-color: var(--border-mid);
+  color: var(--color-white);
+}
+
+/* Arrow icon button */
+.proj-arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background var(--dur-base) ease,
+              border-color var(--dur-base) ease,
+              transform var(--dur-base) var(--ease-smooth);
+  color: var(--color-white);
+}
+
+.proj-arrow svg {
+  width: 16px;
+  height: 16px;
+}
+
+.project-card:hover .proj-arrow {
+  background: var(--color-indigo);
+  border-color: var(--color-indigo);
+  transform: rotate(45deg);
+}
+
+/* ── Responsive ─────────────────────────────── */
+@media (max-width: 768px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card--wide {
+    grid-column: span 1;
+  }
+
+  .project-card--wide .proj-img {
+    aspect-ratio: 16 / 7;
+  }
+
+  .proj-info {
+    padding: 20px 24px;
+  }
+
+  .proj-name {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .proj-tag { display: none; }
+}

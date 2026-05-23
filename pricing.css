@@ -1,0 +1,415 @@
+/* ─────────────────────────────────────────────
+   pricing.css  —  Orbit Creative Agency
+───────────────────────────────────────────── */
+
+.pricing {
+  padding: var(--space-2xl) var(--page-pad);
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* ── Header ─────────────────────────────────── */
+.pricing-header {
+  max-width: 640px;
+  margin-bottom: 48px;
+}
+
+.pricing-sub {
+  font-size: 15px;
+  color: var(--color-white-dim);
+  font-weight: 300;
+  line-height: 1.75;
+  margin-top: 16px;
+}
+
+/* ── Billing toggle ─────────────────────────── */
+.pricing-toggle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 52px;
+}
+
+.toggle-label {
+  font-size: 14px;
+  color: var(--color-white-dim);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: color var(--dur-fast) ease;
+}
+
+.toggle-label.active {
+  color: var(--color-white);
+}
+
+.toggle-save {
+  font-size: 11px;
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+
+.toggle-switch {
+  width: 48px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-surface);
+  border: 1px solid var(--border-subtle);
+  position: relative;
+  cursor: pointer;
+  transition: background var(--dur-base) ease,
+              border-color var(--dur-base) ease;
+  flex-shrink: 0;
+}
+
+.toggle-switch:focus-visible {
+  outline: 2px solid var(--color-indigo);
+  outline-offset: 3px;
+}
+
+.toggle-switch.on {
+  background: rgba(91, 94, 244, 0.25);
+  border-color: rgba(91, 94, 244, 0.4);
+}
+
+.toggle-thumb {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-white-dim);
+  position: absolute;
+  top: 50%;
+  left: 4px;
+  transform: translateY(-50%);
+  transition: left var(--dur-base) var(--ease-smooth),
+              background var(--dur-base) ease;
+}
+
+.toggle-switch.on .toggle-thumb {
+  left: 26px;
+  background: var(--color-indigo);
+}
+
+/* ── Cards grid ─────────────────────────────── */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border-subtle);
+  margin-bottom: 1px;
+}
+
+/* ── Individual card ────────────────────────── */
+.pricing-card {
+  background: var(--color-black);
+  padding: 40px 36px 44px;
+  position: relative;
+  transition: background var(--dur-base) ease;
+}
+
+.pricing-card:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Featured card */
+.pricing-card--featured {
+  background: rgba(91, 94, 244, 0.06);
+  border-top: 2px solid var(--color-indigo);
+}
+
+.pricing-card--featured:hover {
+  background: rgba(91, 94, 244, 0.10);
+}
+
+/* Popular badge */
+.pricing-popular {
+  position: absolute;
+  top: -1px;
+  right: 32px;
+  background: var(--color-indigo);
+  color: var(--color-white);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 0 0 8px 8px;
+  font-family: var(--font-display);
+}
+
+/* ── Card top section ───────────────────────── */
+.pricing-card__top {
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 28px;
+}
+
+.pricing-tier {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-indigo);
+  margin-bottom: 10px;
+}
+
+.pricing-desc {
+  font-size: 14px;
+  color: var(--color-white-dim);
+  font-weight: 300;
+  line-height: 1.65;
+  margin-bottom: 24px;
+  min-height: 44px;
+}
+
+/* Amount */
+.pricing-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 28px;
+}
+
+.price-currency {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-white-dim);
+  line-height: 1;
+}
+
+.price-value {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.5vw, 46px);
+  font-weight: 800;
+  color: var(--color-white);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  transition: opacity 0.25s ease, transform 0.3s var(--ease-smooth);
+}
+
+.price-value.updating {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.price-period {
+  font-size: 13px;
+  color: var(--color-white-faint);
+  align-self: flex-end;
+  padding-bottom: 4px;
+}
+
+/* CTA button in card */
+.pricing-cta {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 13px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--dur-fast) ease;
+}
+
+/* Ghost variant for non-featured cards */
+.pricing-card:not(.pricing-card--featured) .pricing-cta {
+  background: var(--glass-surface);
+  color: var(--color-white);
+  border: 1px solid var(--border-subtle);
+}
+
+.pricing-card:not(.pricing-card--featured) .pricing-cta:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-mid);
+}
+
+/* Primary variant for featured card */
+.pricing-card--featured .pricing-cta {
+  background: var(--color-white);
+  color: var(--color-black);
+  border: none;
+  font-weight: 600;
+}
+
+.pricing-card--featured .pricing-cta:hover {
+  background: #e8e6e0;
+  transform: scale(1.02);
+}
+
+/* ── Feature list ───────────────────────────── */
+.pricing-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pricing-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--color-white-dim);
+  line-height: 1.45;
+}
+
+.feat-check {
+  color: #4ade80;
+  font-size: 12px;
+  margin-top: 1px;
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+.feat-cross {
+  color: rgba(245, 244, 240, 0.2);
+  font-size: 12px;
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.feat-dim {
+  opacity: 0.4;
+}
+
+/* ── Add-ons strip ──────────────────────────── */
+.pricing-addons {
+  background: var(--glass-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 28px 36px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.addons-label {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-white-dim);
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.addons-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex: 1;
+}
+
+.addon-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  font-size: 13px;
+  color: var(--color-white-dim);
+  background: var(--color-black);
+  transition: border-color var(--dur-fast) ease,
+              color var(--dur-fast) ease,
+              background var(--dur-fast) ease;
+  cursor: default;
+}
+
+.addon-chip:hover {
+  border-color: rgba(91, 94, 244, 0.4);
+  color: var(--color-white);
+  background: rgba(91, 94, 244, 0.06);
+}
+
+.addon-chip span {
+  color: var(--color-indigo);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+/* ── Project card hover overlays ────────────── */
+.proj-img-wrap--overlay {
+  position: relative;
+}
+
+.proj-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5, 5, 7, 0.92) 0%, rgba(5, 5, 7, 0.3) 50%, transparent 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 28px 32px;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-smooth);
+}
+
+.project-card:hover .proj-overlay {
+  opacity: 1;
+}
+
+.proj-overlay-inner {
+  transform: translateY(10px);
+  transition: transform 0.4s var(--ease-smooth);
+}
+
+.project-card:hover .proj-overlay-inner {
+  transform: translateY(0);
+}
+
+.proj-overlay-tag {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-indigo);
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.proj-overlay-desc {
+  font-size: 14px;
+  color: rgba(245, 244, 240, 0.8);
+  font-weight: 300;
+  line-height: 1.6;
+  max-width: 480px;
+}
+
+/* ── Responsive ─────────────────────────────── */
+@media (max-width: 960px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    gap: 1px;
+  }
+
+  .pricing-card--featured {
+    order: -1;
+  }
+
+  .pricing-card {
+    padding: 32px 28px 36px;
+  }
+}
+
+@media (max-width: 600px) {
+  .pricing-addons {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 20px;
+    gap: 16px;
+  }
+
+  .pricing-card {
+    padding: 28px 20px 32px;
+  }
+}

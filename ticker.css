@@ -1,0 +1,50 @@
+/* ─────────────────────────────────────────────
+   ticker.css  —  Orbit Creative Agency
+───────────────────────────────────────────── */
+
+.ticker-wrap {
+  overflow: hidden;
+  padding: 18px 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--color-black-soft);
+  /* prevent layout reflow on scroll */
+  will-change: contents;
+}
+
+.ticker {
+  display: flex;
+  white-space: nowrap;
+  animation: ticker-scroll 40s linear infinite;
+}
+
+.ticker:hover {
+  animation-play-state: paused;
+}
+
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 16px;
+  font-size: var(--size-xs);
+  color: rgba(245, 244, 240, 0.22);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 400;
+  user-select: none;
+}
+
+.ticker-dot {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(91, 94, 244, 0.45);
+  flex-shrink: 0;
+}
+
+@keyframes ticker-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}

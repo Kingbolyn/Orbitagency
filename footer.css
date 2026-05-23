@@ -1,0 +1,76 @@
+/* ─────────────────────────────────────────────
+   footer.css  —  Orbit Creative Agency
+───────────────────────────────────────────── */
+
+footer {
+  background: var(--color-black);
+  padding: 48px var(--page-pad);
+}
+
+.footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer-logo {
+  font-size: 16px;
+}
+
+/* Nav links */
+.footer-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--color-white-dim);
+  font-size: 13px;
+  text-decoration: none;
+  transition: color var(--dur-fast) ease;
+  position: relative;
+}
+
+.footer-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-indigo);
+  transition: width var(--dur-base) var(--ease-smooth);
+}
+
+.footer-links a:hover {
+  color: var(--color-white);
+}
+
+.footer-links a:hover::after {
+  width: 100%;
+}
+
+/* Copyright */
+.footer-copy {
+  font-size: 12px;
+  color: rgba(245, 244, 240, 0.18);
+}
+
+/* ── Responsive ─────────────────────────────── */
+@media (max-width: 640px) {
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .footer-links {
+    gap: 20px;
+  }
+}
